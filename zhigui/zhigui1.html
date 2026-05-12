@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>跨界生涯地铁图</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部标题 -->
+  <header class="site-header">
+    <h1 class="site-title">跨界生涯地铁图</h1>
+    <p class="site-subtitle">点击站点查看嘉宾金句 · 悬停查看大学准备建议</p>
+  </header>
+
+  <!-- 图例 -->
+  <section class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:#E4002B"></span>1号线 · 技术 → 管理</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#0078D4"></span>2号线 · 经管 → 互联网</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#00A650"></span>3号线 · 互联网 → 金融</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#F39800"></span>4号线 · 待定</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#8E44AD"></span>5号线 · 待定</div>
+  </section>
+
+  <!-- 地铁图主体 -->
+  <main class="metro-wrapper">
+    <svg
+      class="metro-map"
+      viewBox="0 0 1400 800"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <!-- ============ 线路（Lines） ============ -->
+      <!-- 1号线 红色：技术 → 管理 -->
+      <polyline
+        class="line line-1"
+        points="100,150 300,150 500,250 800,250 1100,150 1300,150"
+        stroke="#E4002B"
+      />
+
+      <!-- 2号线 蓝色：经管 → 互联网 -->
+      <polyline
+        class="line line-2"
+        points="100,350 400,350 600,350 900,350 1300,350"
+        stroke="#0078D4"
+      />
+
+      <!-- 3号线 绿色：互联网 → 金融 -->
+      <polyline
+        class="line line-3"
+        points="100,500 300,500 500,500 700,600 1000,600 1300,500"
+        stroke="#00A650"
+      />
+
+      <!-- 4号线 橙色 -->
+      <polyline
+        class="line line-4"
+        points="200,700 500,700 800,700 1200,700"
+        stroke="#F39800"
+      />
+
+      <!-- 5号线 紫色 -->
+      <polyline
+        class="line line-5"
+        points="150,80 400,80 700,80 1050,80 1350,80"
+        stroke="#8E44AD"
+      />
+
+      <!-- ============ 站点（Stations） ============
+           每个站点结构：<g class="station" data-line="X" data-id="xxx">
+                          <circle>  圆点
+                          <text>    站名
+                        </g>
+           data-id 用于 JS 查表获取：金句/踩坑/能力要求/建议
+      ============================================= -->
+
+      <!-- ===== 1号线站点 ===== -->
+      <g class="station" data-line="1" data-id="line1-station1">
+        <circle cx="100" cy="150" r="10" />
+        <text x="100" y="125" class="station-label">站点1-1</text>
+      </g>
+      <g class="station" data-line="1" data-id="line1-station2">
+        <circle cx="300" cy="150" r="10" />
+        <text x="300" y="125" class="station-label">站点1-2</text>
+      </g>
+      <g class="station" data-line="1" data-id="line1-station3">
+        <circle cx="500" cy="250" r="10" />
+        <text x="500" y="225" class="station-label">站点1-3</text>
+      </g>
+      <g class="station" data-line="1" data-id="line1-station4">
+        <circle cx="800" cy="250" r="10" />
+        <text x="800" y="225" class="station-label">站点1-4</text>
+      </g>
+      <g class="station" data-line="1" data-id="line1-station5">
+        <circle cx="1100" cy="150" r="10" />
+        <text x="1100" y="125" class="station-label">站点1-5</text>
+      </g>
+      <g class="station" data-line="1" data-id="line1-station6">
+        <circle cx="1300" cy="150" r="10" />
+        <text x="1300" y="125" class="station-label">站点1-6</text>
+      </g>
+
+      <!-- ===== 2号线站点 ===== -->
+      <g class="station" data-line="2" data-id="line2-station1">
+        <circle cx="100" cy="350" r="10" />
+        <text x="100" y="325" class="station-label">站点2-1</text>
+      </g>
+      <g class="station" data-line="2" data-id="line2-station2">
+        <circle cx="400" cy="350" r="10" />
+        <text x="400" y="325" class="station-label">站点2-2</text>
+      </g>
+      <g class="station" data-line="2" data-id="line2-station3">
+        <circle cx="600" cy="350" r="10" />
+        <text x="600" y="325" class="station-label">站点2-3</text>
+      </g>
+      <g class="station" data-line="2" data-id="line2-station4">
+        <circle cx="900" cy="350" r="10" />
+        <text x="900" y="325" class="station-label">站点2-4</text>
+      </g>
+      <g class="station" data-line="2" data-id="line2-station5">
+        <circle cx="1300" cy="350" r="10" />
+        <text x="1300" y="325" class="station-label">站点2-5</text>
+      </g>
+
+      <!-- ===== 3号线站点 ===== -->
+      <g class="station" data-line="3" data-id="line3-station1">
+        <circle cx="100" cy="500" r="10" />
+        <text x="100" y="475" class="station-label">站点3-1</text>
+      </g>
+      <g class="station" data-line="3" data-id="line3-station2">
+        <circle cx="300" cy="500" r="10" />
+        <text x="300" y="475" class="station-label">站点3-2</text>
+      </g>
+      <g class="station" data-line="3" data-id="line3-station3">
+        <circle cx="500" cy="500" r="10" />
+        <text x="500" y="475" class="station-label">站点3-3</text>
+      </g>
+      <g class="station" data-line="3" data-id="line3-station4">
+        <circle cx="700" cy="600" r="10" />
+        <text x="700" y="630" class="station-label" dy="0.5em">站点3-4</text>
+      </g>
+      <g class="station" data-line="3" data-id="line3-station5">
+        <circle cx="1000" cy="600" r="10" />
+        <text x="1000" y="630" class="station-label" dy="0.5em">站点3-5</text>
+      </g>
+      <g class="station" data-line="3" data-id="line3-station6">
+        <circle cx="1300" cy="500" r="10" />
+        <text x="1300" y="475" class="station-label">站点3-6</text>
+      </g>
+
+      <!-- ===== 4号线站点 ===== -->
+      <g class="station" data-line="4" data-id="line4-station1">
+        <circle cx="200" cy="700" r="10" />
+        <text x="200" y="730" class="station-label" dy="0.5em">站点4-1</text>
+      </g>
+      <g class="station" data-line="4" data-id="line4-station2">
+        <circle cx="500" cy="700" r="10" />
+        <text x="500" y="730" class="station-label" dy="0.5em">站点4-2</text>
+      </g>
+      <g class="station" data-line="4" data-id="line4-station3">
+        <circle cx="800" cy="700" r="10" />
+        <text x="800" y="730" class="station-label" dy="0.5em">站点4-3</text>
+      </g>
+      <g class="station" data-line="4" data-id="line4-station4">
+        <circle cx="1200" cy="700" r="10" />
+        <text x="1200" y="730" class="station-label" dy="0.5em">站点4-4</text>
+      </g>
+
+      <!-- ===== 5号线站点 ===== -->
+      <g class="station" data-line="5" data-id="line5-station1">
+        <circle cx="150" cy="80" r="10" />
+        <text x="150" y="55" class="station-label">站点5-1</text>
+      </g>
+      <g class="station" data-line="5" data-id="line5-station2">
+        <circle cx="400" cy="80" r="10" />
+        <text x="400" y="55" class="station-label">站点5-2</text>
+      </g>
+      <g class="station" data-line="5" data-id="line5-station3">
+        <circle cx="700" cy="80" r="10" />
+        <text x="700" y="55" class="station-label">站点5-3</text>
+      </g>
+      <g class="station" data-line="5" data-id="line5-station4">
+        <circle cx="1050" cy="80" r="10" />
+        <text x="1050" y="55" class="station-label">站点5-4</text>
+      </g>
+      <g class="station" data-line="5" data-id="line5-station5">
+        <circle cx="1350" cy="80" r="10" />
+        <text x="1350" y="55" class="station-label">站点5-5</text>
+      </g>
+    </svg>
+
+    <!-- 悬停提示（hover tooltip） -->
+    <div id="tooltip" class="tooltip" hidden>
+      <div class="tooltip-title">大学准备建议</div>
+      <div class="tooltip-content"></div>
+    </div>
+  </main>
+
+  <!-- 底部按钮区 -->
+  <footer class="action-bar">
+    <button id="btnMyRoute" class="btn btn-primary">我的跨界路线</button>
+    <button id="btnReset" class="btn btn-ghost">重置</button>
+  </footer>
+
+  <!-- 点击弹窗（click modal） -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-mask" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="关闭">×</button>
+      <h2 class="modal-station-name"></h2>
+      <p class="modal-guest"></p>
+
+      <section class="modal-section">
+        <h3>💡 独家访谈金句</h3>
+        <p class="modal-quote">（此处填充金句）</p>
+      </section>
+
+      <section class="modal-section">
+        <h3>⚠️ 踩坑经历</h3>
+        <p class="modal-pitfall">（此处填充踩坑经历）</p>
+      </section>
+
+      <section class="modal-section">
+        <h3>🎯 能力要求</h3>
+        <ul class="modal-skills">
+          <li>（此处填充能力要求）</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- "我的跨界路线"拖拽面板 -->
+  <div id="routeBuilder" class="route-builder" hidden>
+    <div class="route-builder-header">
+      <h3>我的跨界路线</h3>
+      <button class="route-close" data-close-builder>×</button>
+    </div>
+    <p class="route-tip">从地铁图拖拽站点到下方区域，生成你的初步规划</p>
+    <div id="routeDropzone" class="route-dropzone">
+      <span class="dropzone-placeholder">拖拽站点到这里</span>
+    </div>
+    <div class="route-builder-footer">
+      <button id="btnExport" class="btn btn-primary">导出我的路线</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
